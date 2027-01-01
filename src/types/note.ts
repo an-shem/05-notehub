@@ -1,4 +1,4 @@
-export type NoteTag = 'Todo' | 'Personal' | 'Work' | 'Shopping' | 'Meeting';
+export type NoteTag = 'Todo' | 'Work' | 'Personal' | 'Meeting' | 'Shopping';
 
 export interface Note {
   id: string;
