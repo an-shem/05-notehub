@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { fetchNotes, deleteNote } from '../../services/noteService';
+import { fetchNotes, deleteNote, type FetchNotesResponse } from '../../services/noteService';
 import NoteList from '../NoteList/NoteList';
 import Pagination from '../Pagination/Pagination';
 import { useDebouncedCallback } from 'use-debounce';
@@ -24,11 +24,23 @@ function App() {
 
   const deleteNoteMutation = useMutation({
     mutationFn: deleteNote,
-    onSuccess: () => {
-      return queryClient.invalidateQueries({
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: ['notes'],
       });
+
+      const updatedData = queryClient.getQueryData<FetchNotesResponse>(['notes', currentPage, searchQuery]);
+
+      if (updatedData) {
+        const lastPage = Math.max(1, updatedData.totalPages);
+
+        if (currentPage > lastPage) {
+          setCurrentPage(lastPage);
+        }
+      }
     },
+
     onError: (error) => {
       console.error('Failed to delete note:', error);
     },

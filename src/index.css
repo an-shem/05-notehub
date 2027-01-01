@@ -76,3 +76,7 @@ table {
 [hidden] {
   display: none !important;
 }
+
+html {
+  scrollbar-gutter: stable;
+}
