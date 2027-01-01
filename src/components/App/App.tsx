@@ -59,7 +59,7 @@ function App() {
       {data && <NoteList notes={data.notes} onDelete={deleteNoteMutation.mutate} />}
       {isModalOpen && (
         <Modal onClose={handleCloseModal}>
-          <NoteForm onCancel={handleCloseModal} />
+          <NoteForm onClose={handleCloseModal} />
         </Modal>
       )}
     </div>

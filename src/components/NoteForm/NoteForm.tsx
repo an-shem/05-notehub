@@ -1,13 +1,13 @@
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import type { NoteTag } from '../../types/note';
-import type { CreateNoteData } from '../../services/noteService';
+import { createNote, type CreateNoteData } from '../../services/noteService';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import css from './NoteForm.module.css';
 
 interface NoteFormProps {
-  onCancel: () => void;
+  onClose: () => void;
 }
-
 const initialValues: CreateNoteData = {
   title: '',
   content: '',
@@ -25,14 +25,32 @@ const validationSchema = Yup.object({
   tag: Yup.mixed<NoteTag>().oneOf(['Todo', 'Work', 'Personal', 'Meeting', 'Shopping']).required('Tag is required'),
 });
 
-function NoteForm({ onCancel }: NoteFormProps) {
+function NoteForm({ onClose }: NoteFormProps) {
+  const queryClient = useQueryClient();
+
+  const createNoteMutation = useMutation({
+    mutationFn: createNote,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['notes'],
+      });
+      onClose();
+    },
+    onError: (error) => {
+      console.error('Failed to create note:', error);
+    },
+  });
+
   return (
-    <Formik
+    <Formik<CreateNoteData>
       initialValues={initialValues}
       validationSchema={validationSchema}
-      onSubmit={(values, actions) => {
-        console.log(values);
-        actions.setSubmitting(false);
+      onSubmit={async (values) => {
+        try {
+          await createNoteMutation.mutateAsync(values);
+        } catch {
+          // Ошибка уже обрабатывается в onError
+        }
       }}
     >
       {({ isSubmitting }) => (
@@ -60,9 +78,13 @@ function NoteForm({ onCancel }: NoteFormProps) {
             </Field>
             <ErrorMessage name="tag" component="span" className={css.error} />
           </div>
-
+          {createNoteMutation.isError && (
+            <p className={css.error} role="alert">
+              Failed to create note. Please try again.
+            </p>
+          )}
           <div className={css.actions}>
-            <button type="button" className={css.cancelButton} onClick={onCancel}>
+            <button type="button" className={css.cancelButton} onClick={onClose}>
               Cancel
             </button>
 
