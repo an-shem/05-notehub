@@ -1,7 +1,18 @@
 import css from './SearchBox.module.css';
 
-function SearchBox() {
-  return <input className={css.input} type="text" placeholder="Search notes" />;
+interface SearchBoxProps {
+  onSearch: (value: string) => void;
+}
+
+function SearchBox({ onSearch }: SearchBoxProps) {
+  return (
+    <input
+      className={css.input}
+      type="text"
+      placeholder="Search notes"
+      onChange={(event) => onSearch(event.target.value)}
+    />
+  );
 }
 
 export default SearchBox;

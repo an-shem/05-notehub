@@ -1,24 +1,31 @@
-import SearchBox from '../SearchBox/SearchBox';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { fetchNotes } from '../../services/noteService';
 import NoteList from '../NoteList/NoteList';
 import Pagination from '../Pagination/Pagination';
-import css from './App.module.css';
+import { useDebouncedCallback } from 'use-debounce';
+import SearchBox from '../SearchBox/SearchBox';
 import { useState } from 'react';
+import css from './App.module.css';
 
 function App() {
   const [currentPage, setCurrentPage] = useState(1);
-  const [guery, setGuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const { data, isPending, isError } = useQuery({
-    queryKey: ['notes', currentPage, guery],
-    queryFn: () => fetchNotes(currentPage, guery),
+    queryKey: ['notes', currentPage, searchQuery],
+    queryFn: () => fetchNotes(currentPage, searchQuery),
     placeholderData: keepPreviousData,
   });
+
+  const handleSearch = useDebouncedCallback((value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  }, 300);
+
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
-        <SearchBox />
+        <SearchBox onSearch={handleSearch} />
         {data && data.totalPages > 1 && (
           <Pagination currentPage={currentPage} totalPages={data.totalPages} onPageChange={setCurrentPage} />
         )}
