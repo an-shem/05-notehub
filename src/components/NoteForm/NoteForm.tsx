@@ -1,14 +1,14 @@
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import type { NoteTag } from '../../types/note';
-import { createNote, type CreateNoteData } from '../../services/noteService';
+import type { NewNote, NoteTag } from '../../types/note';
+import { createNote } from '../../services/noteService';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import css from './NoteForm.module.css';
 
 interface NoteFormProps {
   onClose: () => void;
 }
-const initialValues: CreateNoteData = {
+const initialValues: NewNote = {
   title: '',
   content: '',
   tag: 'Todo',
@@ -42,7 +42,7 @@ function NoteForm({ onClose }: NoteFormProps) {
   });
 
   return (
-    <Formik<CreateNoteData>
+    <Formik<NewNote>
       initialValues={initialValues}
       validationSchema={validationSchema}
       onSubmit={async (values) => {

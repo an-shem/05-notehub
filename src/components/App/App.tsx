@@ -68,7 +68,7 @@ function App() {
       {isPending && <p>Loading notes...</p>}
       {isError && <p>Failed to load notes.</p>}
       {deleteNoteMutation.isError && <p role="alert">Failed to delete note. Please try again.</p>}
-      {data && <NoteList notes={data.notes} onDelete={deleteNoteMutation.mutate} />}
+      {data && data.notes.length > 0 && <NoteList notes={data.notes} onDelete={deleteNoteMutation.mutate} />}
       {isModalOpen && (
         <Modal onClose={handleCloseModal}>
           <NoteForm onClose={handleCloseModal} />
