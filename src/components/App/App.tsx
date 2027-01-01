@@ -1,5 +1,5 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { fetchNotes } from '../../services/noteService';
+import { keepPreviousData, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { fetchNotes, deleteNote } from '../../services/noteService';
 import NoteList from '../NoteList/NoteList';
 import Pagination from '../Pagination/Pagination';
 import { useDebouncedCallback } from 'use-debounce';
@@ -15,6 +15,20 @@ function App() {
     queryKey: ['notes', currentPage, searchQuery],
     queryFn: () => fetchNotes(currentPage, searchQuery),
     placeholderData: keepPreviousData,
+  });
+
+  const queryClient = useQueryClient();
+
+  const deleteNoteMutation = useMutation({
+    mutationFn: deleteNote,
+    onSuccess: () => {
+      return queryClient.invalidateQueries({
+        queryKey: ['notes'],
+      });
+    },
+    onError: (error) => {
+      console.error('Failed to delete note:', error);
+    },
   });
 
   const handleSearch = useDebouncedCallback((value: string) => {
@@ -33,7 +47,8 @@ function App() {
       </header>
       {isPending && <p>Loading notes...</p>}
       {isError && <p>Failed to load notes.</p>}
-      {data && <NoteList notes={data.notes} />}
+      {deleteNoteMutation.isError && <p role="alert">Failed to delete note. Please try again.</p>}
+      {data && <NoteList notes={data.notes} onDelete={deleteNoteMutation.mutate} />}
     </div>
   );
 }
