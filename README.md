@@ -1,20 +1,21 @@
 # 📝 NoteHub
 
-A responsive note management application built with React and TypeScript.
-Create, search, and delete notes with efficient server-state management.
+NoteHub is a web application for creating, searching, and managing personal notes, built with React and TypeScript.
 
-## Features
+🔗 [Live Demo](https://05-notehub-omega-liard.vercel.app/)
+
+## ✨ Features
 
 - Create and delete notes
-- Search notes with debounce
-- Pagination
-- Note categories
+- Organize notes by categories
+- Search notes with debounced input
+- Navigate between pages
+- Automatic server-state synchronization
 - Form validation
-- Server-state caching and synchronization
 - Loading and error handling
 - Modal window for note creation
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 - React
 - TypeScript
@@ -23,12 +24,10 @@ Create, search, and delete notes with efficient server-state management.
 - Axios
 - Formik & Yup
 - React Paginate
-- CSS Modules
 - use-debounce
+- CSS Modules
 
-## Getting Started
-
-Clone the repository:
+## 🚀 Getting Started
 
 ```bash
 git clone https://github.com/an-shem/05-notehub.git
@@ -36,7 +35,7 @@ cd 05-notehub
 npm install
 ```
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root and add your NoteHub API token:
 
 ```env
 VITE_NOTEHUB_TOKEN=your_api_token
@@ -48,6 +47,6 @@ Start the development server:
 npm run dev
 ```
 
-## Author
+## 👨‍💻 Author
 
 [Andrii Shemet](https://github.com/an-shem)
